@@ -8,3 +8,7 @@
 4. Publish the three archives, their .sig files and SHA256SUMS on tv-time-app/tv-time at the corresponding vX.Y.Z tag. Check the uploaded hashes. List OS signing status and any untested behavior in the release notes.
 
 The app validates each update using the embedded public key. Its signature covers the UTF-8 bytes of the tag, filename and lowercase SHA-256 hex digest separated by single spaces with no trailing newline. This signature is independent of platform code signing.
+
+## Native installers
+
+After publishing signed update archives, dispatch the [installer workflow](https://github.com/tv-time-app/tv-time-builder/actions/workflows/installers.yml) for the same tag. Download the three installer artifacts into a clean folder, inspect the packages and fetch the corresponding app tag locally. Run `./sign-installers.sh v0.4.0 /absolute/path/to/installers` and attach the installers, detached signatures and INSTALLER-SHA256SUMS to the existing release. Preserve the original archives and signatures for automatic updates. AppImage users should replace the AppImage manually.
