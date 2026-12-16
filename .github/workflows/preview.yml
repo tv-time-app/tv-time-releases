@@ -10,10 +10,10 @@ permissions:
   contents: read
 jobs:
   packages:
-    uses: airlume-tv/builder/.github/workflows/build.yml@45ccd5ede641642d3eb9afcfde1b8864dc49d32a
+    uses: airlume-tv/builder/.github/workflows/build.yml@cf984079ee9770152647ddd012005cf1a1d4fc96
     with:
       revision: ${{ inputs.revision }}
-      builder_revision: 45ccd5ede641642d3eb9afcfde1b8864dc49d32a
+      builder_revision: cf984079ee9770152647ddd012005cf1a1d4fc96
   draft:
     needs: packages
     runs-on: ubuntu-24.04
