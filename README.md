@@ -1,12 +1,10 @@
 # TV Time releases
 
-Release channel for the [TV Time desktop app](https://github.com/7kylor/tv-time). This repository contains the release process. The [builder](https://github.com/7kylor/tv-time-builder) owns native packaging. Original tooling is MIT licensed. See each distribution for library licenses and data credits.
+[Downloads and release notes](https://github.com/7kylor/tv-time/releases) · [Source](https://github.com/7kylor/tv-time) · [Native builder](https://github.com/7kylor/tv-time-builder)
 
-## Maintainer procedure
+1. Run Prepare desktop preview with the complete reviewed app commit ID. The pinned builder tests and builds macOS arm64, Windows x86_64 and Linux x86_64.
+2. Download the draft archives to a clean directory and check SHA256SUMS. Verify the workflow result, inspect archive contents and test the applications before signing.
+3. With the app checked out in the sibling directory named app, run `./sign.sh v0.4.0 FULL_APP_SHA /absolute/path/to/archives` using OpenSSL 3 or newer. Set TV_TIME_SIGNING_KEY to an absolute path outside the repository. Keep an offline backup of this key. The script checks the version, source and builder IDs and public key, then signs each versioned archive digest with Ed25519.
+4. Publish the three archives, their .sig files and SHA256SUMS on 7kylor/tv-time at the corresponding vX.Y.Z tag. Check the uploaded hashes. List OS signing status and any untested behavior in the release notes.
 
-1. Select a reviewed app commit with passing checks. Use its complete 40-character SHA.
-2. Run **Prepare desktop preview** from main. The workflow calls a pinned builder, collects three platform archives and writes a SHA-256 manifest. Only the final job can create a draft.
-3. Verify the embedded SOURCE records and hashes. Test installation, offline startup, search, update, removal and rollback on each target. Record signing status and known limitations.
-4. Review the draft notes and publish a prerelease only after validation. Keep earlier releases available. Stable publishing and automatic updates are pending.
-
-Use `shasum -a 256 <archive>` on macOS, `sha256sum <archive>` on Linux or `Get-FileHash <archive>` in PowerShell to compare an archive against SHA256SUMS.
+The app validates each update using the embedded public key. Its signature covers the UTF-8 bytes of the tag, filename and lowercase SHA-256 hex digest separated by single spaces with no trailing newline. This signature is independent of platform code signing.
