@@ -1,6 +1,6 @@
 # TV Time releases
 
-Release channel for the [TV Time desktop app](https://github.com/airlume-tv/app). This repository contains the release process. The [builder](https://github.com/airlume-tv/builder) owns native packaging. Original tooling is MIT licensed. See each distribution for library licenses and data credits.
+Release channel for the [TV Time desktop app](https://github.com/7kylor/tv-time). This repository contains the release process. The [builder](https://github.com/7kylor/tv-time-builder) owns native packaging. Original tooling is MIT licensed. See each distribution for library licenses and data credits.
 
 ## Maintainer procedure
 

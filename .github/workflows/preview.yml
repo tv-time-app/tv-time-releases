@@ -3,17 +3,17 @@ on:
   workflow_dispatch:
     inputs:
       revision:
-        description: Full 40-character commit from airlume-tv/app
+        description: Full 40-character commit from 7kylor/tv-time
         required: true
         type: string
 permissions:
   contents: read
 jobs:
   packages:
-    uses: airlume-tv/builder/.github/workflows/build.yml@252152dac7d035d23a2679d0d09cc3b00b429173
+    uses: 7kylor/tv-time-builder/.github/workflows/build.yml@5279ac722ba12bd04779d1cca4f5b7317c3ef726
     with:
       revision: ${{ inputs.revision }}
-      builder_revision: 252152dac7d035d23a2679d0d09cc3b00b429173
+      builder_revision: 5279ac722ba12bd04779d1cca4f5b7317c3ef726
   draft:
     needs: packages
     runs-on: ubuntu-24.04
@@ -41,5 +41,5 @@ jobs:
           sha256sum "${files[@]}" > SHA256SUMS
           gh release create "preview-${REV:0:12}-$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" --draft --prerelease --title "TV Time preview ${REV:0:12}" \
-            --notes "Source https://github.com/airlume-tv/app/commit/$REV. Preview builds lack distribution signing and notarization." \
+            --notes "Source https://github.com/7kylor/tv-time/commit/$REV. Preview builds lack distribution signing and notarization." \
             SHA256SUMS "${files[@]}"
