@@ -10,10 +10,10 @@ permissions:
   contents: read
 jobs:
   packages:
-    uses: 7kylor/tv-time-builder/.github/workflows/build.yml@5279ac722ba12bd04779d1cca4f5b7317c3ef726
+    uses: 7kylor/tv-time-builder/.github/workflows/build.yml@28f41f63c5ca5b1a887cbb2ac2b9f92a3753045d
     with:
       revision: ${{ inputs.revision }}
-      builder_revision: 5279ac722ba12bd04779d1cca4f5b7317c3ef726
+      builder_revision: 28f41f63c5ca5b1a887cbb2ac2b9f92a3753045d
   draft:
     needs: packages
     runs-on: ubuntu-24.04
