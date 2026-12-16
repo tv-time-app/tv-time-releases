@@ -3,7 +3,7 @@
 [Downloads and release notes](https://github.com/7kylor/tv-time/releases) · [Source](https://github.com/7kylor/tv-time) · [Native builder](https://github.com/7kylor/tv-time-builder)
 
 1. Run Prepare desktop preview with the complete reviewed app commit ID. The pinned builder tests and builds macOS arm64, Windows x86_64 and Linux x86_64.
-2. Download the draft archives to a clean directory and check SHA256SUMS. Verify the workflow result, inspect archive contents and test the applications before signing.
+2. Download the workflow artifacts to a clean directory with `gh run download RUN_ID --dir DIRECTORY --pattern "tv-time-*" --pattern archive-checksums` and check SHA256SUMS. Flatten the artifact directories before signing. Verify the workflow result, inspect archive contents and test the applications before signing.
 3. With the app checked out in the sibling directory named app, run `./sign.sh v0.4.0 FULL_APP_SHA /absolute/path/to/archives` using OpenSSL 3 or newer. Set TV_TIME_SIGNING_KEY to an absolute path outside the repository. Keep an offline backup of this key. The script checks the version, source and builder IDs and public key, then signs each versioned archive digest with Ed25519.
 4. Publish the three archives, their .sig files and SHA256SUMS on 7kylor/tv-time at the corresponding vX.Y.Z tag. Check the uploaded hashes. List OS signing status and any untested behavior in the release notes.
 
