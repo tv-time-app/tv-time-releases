@@ -1,0 +1,45 @@
+name: Prepare desktop preview
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Full 40-character commit from airlume-tv/app
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  packages:
+    uses: airlume-tv/builder/.github/workflows/build.yml@45ccd5ede641642d3eb9afcfde1b8864dc49d32a
+    with:
+      revision: ${{ inputs.revision }}
+      builder_revision: 45ccd5ede641642d3eb9afcfde1b8864dc49d32a
+  draft:
+    needs: packages
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: airlume-*
+          merge-multiple: true
+          path: dist
+      - name: Check platforms and prepare draft
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REV: ${{ inputs.revision }}
+        run: |
+          set -euo pipefail
+          [[ "$REV" =~ ^[0-9a-f]{40}$ ]]
+          files=(airlume-linux-*.tar.gz airlume-windows-*.zip airlume-macos-*.zip)
+          [[ ${#files[@]} == 3 ]]
+          for archive in "${files[@]}"; do
+            [[ -f "$archive" && ! -L "$archive" && "$archive" =~ ^airlume-[a-z]+-[a-zA-Z0-9_]+\.(zip|tar\.gz)$ ]]
+          done
+          sha256sum "${files[@]}" > SHA256SUMS
+          gh release create "preview-${REV:0:12}-$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --draft --prerelease --title "Airlume preview ${REV:0:12}" \
+            --notes "Source https://github.com/airlume-tv/app/commit/$REV. Preview builds lack distribution signing and notarization." \
+            SHA256SUMS "${files[@]}"
