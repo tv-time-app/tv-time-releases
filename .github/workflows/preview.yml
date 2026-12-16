@@ -10,10 +10,10 @@ permissions:
   contents: read
 jobs:
   packages:
-    uses: airlume-tv/builder/.github/workflows/build.yml@cf984079ee9770152647ddd012005cf1a1d4fc96
+    uses: airlume-tv/builder/.github/workflows/build.yml@252152dac7d035d23a2679d0d09cc3b00b429173
     with:
       revision: ${{ inputs.revision }}
-      builder_revision: cf984079ee9770152647ddd012005cf1a1d4fc96
+      builder_revision: 252152dac7d035d23a2679d0d09cc3b00b429173
   draft:
     needs: packages
     runs-on: ubuntu-24.04
@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          pattern: airlume-*
+          pattern: tv-time-*
           merge-multiple: true
           path: dist
       - name: Check platforms and prepare draft
@@ -33,13 +33,13 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$REV" =~ ^[0-9a-f]{40}$ ]]
-          files=(airlume-linux-*.tar.gz airlume-windows-*.zip airlume-macos-*.zip)
+          files=(tv-time-linux-*.tar.gz tv-time-windows-*.zip tv-time-macos-*.zip)
           [[ ${#files[@]} == 3 ]]
           for archive in "${files[@]}"; do
-            [[ -f "$archive" && ! -L "$archive" && "$archive" =~ ^airlume-[a-z]+-[a-zA-Z0-9_]+\.(zip|tar\.gz)$ ]]
+            [[ -f "$archive" && ! -L "$archive" && "$archive" =~ ^tv-time-[a-z]+-[a-zA-Z0-9_]+\.(zip|tar\.gz)$ ]]
           done
           sha256sum "${files[@]}" > SHA256SUMS
           gh release create "preview-${REV:0:12}-$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" --draft --prerelease --title "Airlume preview ${REV:0:12}" \
+            --target "$GITHUB_SHA" --draft --prerelease --title "TV Time preview ${REV:0:12}" \
             --notes "Source https://github.com/airlume-tv/app/commit/$REV. Preview builds lack distribution signing and notarization." \
             SHA256SUMS "${files[@]}"
